@@ -1,5 +1,5 @@
 {
-  description = "Always-up-to-date Nix Flake packaging of Google's official Antigravity IDE";
+  description = "Nix Flake packaging the official Google Antigravity IDE — VS Code-based editor with tab autocompletion, natural-language commands, and a context-aware configurable AI agent";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -70,13 +70,15 @@
         {
           options.programs.antigravity-ide = {
             enable = lib.mkEnableOption "Google Antigravity IDE";
-            package = lib.mkPackageOption pkgs "antigravity-ide" {
-              default = [ "antigravity-ide" ];
+            package = lib.mkOption {
+              type = lib.types.package;
+              default = self.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-ide;
+              defaultText = lib.literalExpression "inputs.antigravity-ide-nixos.packages.\${pkgs.stdenv.hostPlatform.system}.antigravity-ide";
+              description = "The Google Antigravity IDE package to install.";
             };
           };
 
           config = lib.mkIf cfg.enable {
-            nixpkgs.overlays = [ self.overlays.default ];
             environment.systemPackages = [ cfg.package ];
           };
         };
@@ -94,8 +96,11 @@
         {
           options.programs.antigravity-ide = {
             enable = lib.mkEnableOption "Google Antigravity IDE";
-            package = lib.mkPackageOption pkgs "antigravity-ide" {
-              default = [ "antigravity-ide" ];
+            package = lib.mkOption {
+              type = lib.types.package;
+              default = self.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-ide;
+              defaultText = lib.literalExpression "inputs.antigravity-ide-nixos.packages.\${pkgs.stdenv.hostPlatform.system}.antigravity-ide";
+              description = "The Google Antigravity IDE package to install.";
             };
           };
 

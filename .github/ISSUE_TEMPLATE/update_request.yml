@@ -5,12 +5,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Google Antigravity IDE edge releases are polled automatically every 6 hours via GitHub Actions. If a release has been available on https://antigravity.google/download for more than 24 hours without a package release, please report it here.
+        Google Antigravity IDE edge releases are polled automatically every Sunday at 09:52 IST via GitHub Actions. If a release has been available on https://antigravity.google/download past the scheduled weekly run without a package release, please report it here.
   - type: input
     id: upstream_version
     attributes:
       label: New Upstream Version
-      placeholder: "e.g., 2.6.1"
+      placeholder: "e.g., 2.10.0"
     validations:
       required: true
   - type: input

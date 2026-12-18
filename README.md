@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/antigravity.png" alt="Google Antigravity IDE Logo" width="128" height="128" />
   <h1>Google Antigravity IDE on NixOS</h1>
-  <p>Production-grade Nix packaging of Google's agent-first development environment built on VS Code</p>
+  <p>Nix Flake packaging the official Google Antigravity IDE — a VS Code-based editor offering tab autocompletion, natural-language code commands, and a context-aware configurable AI agent</p>
 
   <p>
     <a href="https://github.com/B-Shinchan/antigravity-ide-nixos/actions/workflows/ci.yml"><img src="https://github.com/B-Shinchan/antigravity-ide-nixos/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
@@ -13,12 +13,14 @@
   </p>
 </div>
 
+Nix Flake packaging the official Google Antigravity IDE — a VS Code-based editor offering tab autocompletion, natural-language code commands, and a context-aware configurable AI agent. Ships with NixOS & Home Manager modules, Linux/macOS support, overlays, FHS extension sandboxing, Wayland/X11 auto-detection, and automated SRI-verified updates.
+
 ---
 
 ## 🌟 Features
 
 - 🚀 **Official Google CDN Upstream:** Directly tracks Google's official edge releases (`https://edgedl.me.gvt1.com`).
-- 🤖 **Agent-First Workflow:** Full Google Antigravity IDE features out-of-the-box (autonomous agent execution, inline AI generation `Ctrl+I`, workspace browser, terminal assistance, code lenses).
+- 🤖 **Agent-First Editor:** Tab autocompletion, natural-language code commands, and a context-aware, configurable AI agent built into a VS Code-based environment.
 - 📦 **Nixpkgs FHS Integration:** Wrapped inside a hardened FHS bubblewrap sandbox—pre-compiled language servers (Python pyright/pylance, Rust rust-analyzer, Go gopls, C/C++ clangd, Node) and VS Code extensions run seamlessly with zero ELF patching.
 - 🎨 **Wayland & X11 Auto-Detection:** Automatically leverages native Wayland under compositors like GNOME, Niri, Hyprland, and Sway via `--ozone-platform-hint=auto`.
 - 🔄 **Fully Automated Upstream CI/CD:** Scheduled GitHub Actions poll Google's official manifest every Sunday at 09:52 IST, verify SRI hashes, test builds, and release updates automatically.
@@ -148,16 +150,16 @@ This repository maintains official [GitHub Releases](https://github.com/B-Shinch
 
 ### Understanding Versions
 
-1. **Upstream Application Version**: The official version released by Google (e.g., `2.6.0`, build `5526304964083712`).
+1. **Upstream Application Version**: The official version released by Google (e.g., `2.10.0`, build `5643617398816768`).
 2. **Nix Package Version**: Declared in `pkgs/antigravity-ide/sources.json` and exposed via Flake outputs (`packages.${system}.default.version`).
-3. **GitHub Packaging Release**: Git tags formatted as `v<UPSTREAM_VERSION>` (e.g., `v2.6.0`). Packaging-only fixes use `v<UPSTREAM_VERSION>-<REVISION>` (e.g., `v2.6.0-1`).
+3. **GitHub Packaging Release**: Git tags formatted as `v<UPSTREAM_VERSION>` (e.g., `v2.10.0`). Packaging-only fixes use `v<UPSTREAM_VERSION>-<REVISION>` (e.g., `v2.10.0-1`).
 
 ### Pinning a Specific Release
 
 By default, referencing `github:B-Shinchan/antigravity-ide-nixos` tracks the latest release on `main`. To pin an exact validated version in your `flake.nix`:
 
 ```nix
-inputs.antigravity-ide-nixos.url = "github:B-Shinchan/antigravity-ide-nixos/v2.6.0";
+inputs.antigravity-ide-nixos.url = "github:B-Shinchan/antigravity-ide-nixos/v2.10.0";
 ```
 
 To update pinned inputs:
@@ -168,12 +170,12 @@ nix flake update antigravity-ide-nixos
 
 ---
 
-## 🔍 Antigravity IDE vs. Antigravity Hub
+## 🔍 Antigravity IDE vs. Antigravity App
 
 Google provides two distinct applications under the Antigravity brand:
 
 - **Google Antigravity IDE** (this repository): Google's agent-first code editor built on VS Code. Executable: `antigravity-ide`.
-- **Google Antigravity Hub**: Google's standalone agent orchestration mission control and command center. Executable: `antigravity-hub`. Packaged separately at [B-Shinchan/antigravity-hub-nixos](https://github.com/B-Shinchan/antigravity-hub-nixos).
+- **Google Antigravity App**: Google's standalone agent platform and mission control application. Executable: `antigravity-app`. Packaged separately at [B-Shinchan/antigravity-app-nixos](https://github.com/B-Shinchan/antigravity-app-nixos).
 
 Both applications can be installed and executed simultaneously on the same machine without window, dock, or state collisions.
 
@@ -186,7 +188,7 @@ This package is part of a suite of official vendor AI applications packaged for 
 | Application | Command | Repository |
 | :--- | :--- | :--- |
 | **Google Antigravity IDE** | `antigravity-ide` | [antigravity-ide-nixos](https://github.com/B-Shinchan/antigravity-ide-nixos) |
-| **Google Antigravity Hub** | `antigravity-hub` | [antigravity-hub-nixos](https://github.com/B-Shinchan/antigravity-hub-nixos) |
+| **Google Antigravity App** | `antigravity-app` | [antigravity-app-nixos](https://github.com/B-Shinchan/antigravity-app-nixos) |
 | **ChatGPT Desktop** | `chatgpt` | [chatgpt-desktop-nixos](https://github.com/B-Shinchan/chatgpt-desktop-nixos) |
 | **Claude Desktop** | `claude-desktop` | [claude-desktop-nixos](https://github.com/B-Shinchan/claude-desktop-nixos) |
 

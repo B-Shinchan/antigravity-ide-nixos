@@ -71,7 +71,7 @@ let
   };
 
   meta = with lib; {
-    description = "Google's agent-first development environment built on VS Code";
+    description = "Google Antigravity IDE — VS Code-based editor with tab autocompletion, natural-language commands, and a context-aware configurable AI agent";
     homepage = "https://antigravity.google";
     downloadPage = "https://antigravity.google/download";
     license = licenses.unfree;

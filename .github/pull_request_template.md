@@ -13,5 +13,5 @@ Why is this change necessary? Link to any relevant issue (`Fixes #...`).
 - [ ] Ran updater test suite: `python3 -m unittest discover -s tests -v`
 - [ ] Verified dry-run update check: `python3 scripts/update.py --dry-run`
 - [ ] Preserved FHS bubblewrap sandbox isolation for language servers and extensions
-- [ ] Maintained strict separation between `antigravity-ide` and `antigravity-hub`
+- [ ] Maintained strict separation between `antigravity-ide` and `antigravity-app`
 - [ ] No hardcoded user paths or machine-specific assumptions introduced

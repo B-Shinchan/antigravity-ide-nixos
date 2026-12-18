@@ -26,8 +26,8 @@ python3 -m unittest discover -s tests -v
 
 ## Guidelines
 
-1. **Clean Separation**: Antigravity IDE is the code editor (`antigravity-ide`). It must never overwrite or collide with Antigravity Hub (`antigravity-hub`).
-2. **Upstream Sources**: Hashes and platform URLs are tracked in `pkgs/antigravity-ide/sources.json`. Automated daily updates manage this file automatically.
+1. **Clean Separation**: Antigravity IDE is the code editor (`antigravity-ide`). It must never overwrite or collide with Antigravity App (`antigravity-app`).
+2. **Upstream Sources**: Hashes and platform URLs are tracked in `pkgs/antigravity-ide/sources.json`. Automated weekly updates (Sundays at 09:52 IST) manage this file automatically.
 3. **FHS Environment**: The application wraps VS Code and requires the FHS sandbox (`buildFHSEnv`) to ensure language server tools and extensions execute reliably.
 
 ---
